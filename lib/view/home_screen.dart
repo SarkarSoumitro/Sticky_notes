@@ -1,10 +1,12 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import 'package:sticky/controller/notes_controller.dart';
 import 'package:sticky/view/add_notes.dart';
 import 'package:sticky/view/edit_notes.dart';
 import 'package:sticky/view/widgets/card.dart';
+import 'package:sticky/view/widgets/home_sliver_app_bar.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -21,6 +23,14 @@ class _HomeScreenState extends State<HomeScreen> {
     Colors.orange,
     Colors.yellow,
     Colors.amber,
+    Colors.blueAccent,
+    Colors.cyan,
+    Colors.indigo,
+    Colors.purple,
+    Colors.pinkAccent,
+    Colors.teal,
+    Colors.brown,
+    Colors.grey,
   ];
 
   final rotations = [-2.5, 2.2, -1.5, 2.5, -2.0, 1.8];
@@ -32,48 +42,44 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        title: const Text("My Notes", style: TextStyle(fontSize: 30)),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.search, size: 40),
-            onPressed: () {
-              // Action for more options
-            },
+      body: CustomScrollView(
+        slivers: [
+          const HomeSliverAppBar(),
+          SliverToBoxAdapter(
+            child: Column(
+              children: [
+                const Divider(color: Colors.grey, thickness: .4, height: 1),
+                Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Obx(
+                    () => Wrap(
+                      alignment: WrapAlignment.start,
+                      runAlignment: WrapAlignment.start,
+                      spacing: 20,
+                      runSpacing: 25,
+                      children: List.generate(controller.filteredNotes.length, (
+                        index,
+                      ) {
+                        final note = controller.filteredNotes[index];
+                        return GestureDetector(
+                          onTap: () => Get.to(() => EditNotes(note: note)),
+                          child: StickyNoteCard(
+                            color: note.color,
+                            rotation:
+                                rotations[random.nextInt(rotations.length)],
+                            title: note.title,
+                            content: note.content,
+                            updatedAt: note.updatedAt,
+                          ),
+                        );
+                      }),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
-      ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            const Divider(color: Colors.grey, thickness: .4),
-            Padding(
-              padding: const EdgeInsets.all(10),
-              child: Obx(
-                () => Wrap(
-                  alignment: WrapAlignment.start,
-                  runAlignment: WrapAlignment.start,
-                  spacing: 20,
-                  runSpacing: 25,
-                  children: List.generate(controller.notes.length, (index) {
-                    final note = controller.notes[index];
-                    return GestureDetector(
-                      onTap: () => Get.to(() => EditNotes(note: note)),
-                      child: StickyNoteCard(
-                        color: note.color,
-                        rotation: rotations[random.nextInt(rotations.length)],
-                        title: note.title,
-                        content: note.content,
-                        updatedAt: note.updatedAt,
-                      ),
-                    );
-                  }),
-                ),
-              ),
-            ),
-          ],
-        ),
       ),
       floatingActionButton: FloatingActionButton(
         shape: const CircleBorder(),

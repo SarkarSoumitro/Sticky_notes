@@ -22,9 +22,7 @@ class StorageHelper {
     if (encodedData != null) {
       try {
         final List<dynamic> decodedData = jsonDecode(encodedData);
-        return decodedData
-            .map((item) => NotesModel.fromJson(item))
-            .toList();
+        return decodedData.map((item) => NotesModel.fromJson(item)).toList();
       } catch (e) {
         print("Error decoding notes: $e");
         return [];

@@ -160,19 +160,16 @@ class _AddNotesState extends State<AddNotes> {
             child: Column(
               children: [
                 const SizedBox(height: 16),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    _buildColorBox(Colors.white, true), // Default white card
-                    _buildColorBox(const Color(0xFFFF3F80)), // Pink
-                    _buildColorBox(const Color(0xFF75F831)), // Green
-                    _buildColorBox(const Color(0xFF2CB0FE)), // Blue
-                    _buildColorBox(const Color(0xFFF59523)), // Orange
-                    _buildColorBox(const Color(0xFFFFD500)), // Yellow
-                    _buildColorBox(
-                      const Color(0xFFE2F017),
-                    ), // Lime/Yellow-Green
-                  ],
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: controller.availableColors.map((color) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                        child: _buildColorBox(color, color == Colors.white),
+                      );
+                    }).toList(),
+                  ),
                 ),
               ],
             ),

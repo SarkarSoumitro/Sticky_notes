@@ -25,6 +25,21 @@ class NotesController extends GetxController {
     const Color(0xFFF59523), // Orange
     const Color(0xFFFFD500), // Yellow
     const Color(0xFFE2F017), // Lime/Yellow-Green
+    Colors.pink,
+    Colors.green,
+    Colors.blue,
+    Colors.orange,
+    Colors.yellow,
+    Colors.amber,
+    Colors.blueAccent,
+    Colors.cyan,
+    Colors.indigo,
+    Colors.purple,
+    Colors.pinkAccent,
+    Colors.teal,
+    Colors.brown,
+    Colors.grey,
+    Colors.black,
   ];
 
   createNote({
@@ -72,20 +87,17 @@ class NotesController extends GetxController {
     searchQuery.value = query;
   }
 
-  // Getter to provide filtered notes
   List<NotesModel> get filteredNotes {
     if (searchQuery.value.isEmpty) {
       // Return all notes if query is empty
       return notes.toList();
     } else {
-      // Filter notes by title (case-insensitive)
-      return notes
-          .where(
-            (note) => note.title.toLowerCase().contains(
-                  searchQuery.value.toLowerCase(),
-                ),
-          )
-          .toList();
+      // Filter notes by title and content (case-insensitive)
+      return notes.where((note) {
+        final query = searchQuery.value.toLowerCase();
+        return note.title.toLowerCase().contains(query) ||
+               note.content.toLowerCase().contains(query);
+      }).toList();
     }
   }
 }
